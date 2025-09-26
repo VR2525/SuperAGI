@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Card Companion</h1>
+    <p class="tagline">Stay on top of due dates, statement cycles, and card offers before you buy.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Add a card</h2>
+      <form id="card-form">
+        <div class="field-grid">
+          <label>
+            Card name
+            <input type="text" id="card-name" name="card-name" required />
+          </label>
+          <label>
+            Issuer (optional)
+            <input type="text" id="card-issuer" name="card-issuer" />
+          </label>
+          <label>
+            Payment due date
+            <input type="date" id="card-due-date" name="card-due-date" required />
+          </label>
+          <label>
+            Statement date
+            <input type="date" id="card-statement-date" name="card-statement-date" required />
+          </label>
+          <label>
+            Everyday rewards (e.g. 1.5%)
+            <input type="text" id="card-base-reward" name="card-base-reward" placeholder="1.5% cash back" />
+          </label>
+          <label>
+            Notes
+            <textarea id="card-notes" name="card-notes" rows="2" placeholder="Include perks, reminders, or special rules."></textarea>
+          </label>
+          <label class="full">
+            Offer highlight
+            <textarea id="card-offer" name="card-offer" rows="2" placeholder="e.g. 5% on groceries until 30 Sep"></textarea>
+          </label>
+          <label class="full">
+            Offer category keywords
+            <input type="text" id="card-offer-categories" name="card-offer-categories" placeholder="groceries, fuel, travel" />
+          </label>
+          <label>
+            Offer end date
+            <input type="date" id="card-offer-end" name="card-offer-end" />
+          </label>
+          <label>
+            Offer bonus reward (number)
+            <input type="number" id="card-offer-bonus" name="card-offer-bonus" step="0.1" placeholder="5" />
+          </label>
+        </div>
+        <button type="submit" class="primary">Save card</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Your cards</h2>
+        <button id="reset-cards" class="ghost">Clear all</button>
+      </div>
+      <p class="empty" id="no-cards">Add your first card to see reminders and suggestions.</p>
+      <div id="card-list" class="card-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Plan a purchase</h2>
+      <form id="purchase-form">
+        <div class="field-grid">
+          <label>
+            Description
+            <input type="text" id="purchase-description" name="purchase-description" placeholder="e.g. Weekly groceries" required />
+          </label>
+          <label>
+            Purchase amount
+            <input type="number" id="purchase-amount" name="purchase-amount" placeholder="150" min="0" step="0.01" required />
+          </label>
+          <label>
+            Purchase category keywords
+            <input type="text" id="purchase-category" name="purchase-category" placeholder="groceries, dining" required />
+          </label>
+          <label>
+            Target purchase date
+            <input type="date" id="purchase-date" name="purchase-date" required />
+          </label>
+        </div>
+        <button type="submit" class="primary">Suggest a card</button>
+      </form>
+      <div id="suggestion" class="suggestion" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Tip: Card data is stored only on this device. Bookmark this page and update it whenever due dates change.</p>
+  </footer>
+
+  <template id="card-template">
+    <article class="card">
+      <header>
+        <div>
+          <h3 class="card-title"></h3>
+          <p class="card-subtitle"></p>
+        </div>
+        <button class="ghost delete-card" aria-label="Remove card">Remove</button>
+      </header>
+      <div class="card-body">
+        <dl class="card-details"></dl>
+        <div class="card-offers"></div>
+        <div class="card-notes"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
